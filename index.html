@@ -1,0 +1,452 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log Spiral · Algebra II</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6ee;color:#113c32;font:17px/1.45 "Avenir Next",Inter,Arial,sans-serif;--deep:#063e31;--lime:#d2f581;--edge:#d6e0d6;--green:#057458;--gold:#ffd67b}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-1.4px}h2{font-size:23px;letter-spacing:-.55px}button,select,input,textarea{font:inherit;color:inherit}button,select{border:1px solid var(--edge);background:white;cursor:pointer;border-radius:11px;min-height:44px;font-size:16px;font-weight:650;padding:9px 16px;display:inline-flex;gap:9px;align-items:center;justify-content:center;transition:.16s}select{padding-right:30px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23113c32' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+button:hover{filter:brightness(.95);box-shadow:0 2px 6px #062d2515}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #eb9828;outline-offset:2px}svg{display:block;max-width:100%}.icon{width:21px;height:21px;flex-shrink:0}.row,.spread,nav,header,.tools,.brand,.actions,.tabs,.opts{display:flex;align-items:center;gap:10px}.spread,nav{justify-content:space-between}.row,.actions,.opts{flex-wrap:wrap}.wrap{width:min(94%,1380px);margin:auto}
+header{background:#073e32;color:white}nav{min-height:78px}.brand{font-weight:750;font-size:25px;letter-spacing:-1px;white-space:nowrap;gap:12px}.brand svg{width:40px;color:var(--lime)}header button{background:none;color:#e4f1ea;border-color:transparent}.tools button{border-color:#ffffff40}.tools button:last-child,.square{padding:10px}.modes{display:flex;gap:4px}.modes .on{background:#ffffff1e;color:var(--lime)}.tabs{margin-top:24px;gap:6px;background:white;padding:6px;border:1px solid var(--edge);border-radius:16px}.tabs button{flex:1;padding:10px 4px;white-space:nowrap;text-align:left;border:none;background:transparent;color:#466358}.tabs button b,.num{font-size:14px;width:27px;height:27px;display:inline-grid;place-content:center;background:#eaf1ea;border-radius:50%;font-family:Arial,sans-serif;flex-shrink:0}.tabs .on,.solid,button.chosen{background:#086849;color:white;border-color:#086849}.tabs .on b{color:var(--deep);background:var(--lime)}.heading{margin:26px 0 22px}.tag{font-weight:750;font-size:13px;letter-spacing:1.7px;text-transform:uppercase;display:flex;gap:8px;align-items:center;color:#487164}.heading .tag{margin-bottom:7px}.muted,small{color:#547167;font-size:15px}.pager{font-size:16px;font-weight:600}.pager span{margin-right:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.panel{padding:24px 26px;background:white;border:1px solid var(--edge);border-radius:22px;box-shadow:0 5px 12px #163f2905;min-width:0;display:flex;flex-direction:column;gap:18px}.chalk{position:relative;background:radial-gradient(circle at 87% 0%,#0b6349,transparent 60%),#073f33;color:white;overflow:hidden;border:none;padding:28px 32px;min-height:470px;isolation:isolate}.chalk:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#a1ebba23 1px,transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(140deg,black,transparent 66%)}.chalk .tag,.chalk em{color:var(--lime)}.chalk button{color:white;background:#ffffff09;border-color:#ffffff47}.chalk button.lime,.lime{background:var(--lime);color:#103e2a;border:0}.chalk .answer{color:var(--gold);border-color:#fbd77c80}.math,.formula,.step strong,.summary{font:normal 1.38em/1.38 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:0}.math sub,.formula sub,sub{font-size:.65em;vertical-align:-.3em}sup{font-size:.66em;vertical-align:.6em}em{font-style:normal;color:#057458}.center{text-align:center;margin:auto 0;display:grid;gap:18px;padding:16px 0}.formula{font-size:clamp(34px,4.4vw,69px);line-height:1.3}.formula.long{font-size:clamp(28px,3vw,48px)}.formula.compact{font-size:clamp(24px,2.1vw,36px)}.ask{font-size:clamp(21px,1.8vw,28px);line-height:1.32;font-weight:550;max-width:510px;margin:auto;text-wrap:balance}.actions{border-top:1px solid #ffffff36;padding-top:21px;margin-top:auto}.actions button{min-height:52px;font-size:17px;flex:1}.actions .square{flex:0 0 52px}.step{display:flex;gap:13px;align-items:baseline;padding:12px 0;animation:appear .25s ease-out}.chalk .step+.step{border-top:1px solid #ffffff21}.step strong{display:block;font-size:1.4em}.step .num{background:#ffffff20;color:var(--lime)}.step p{color:#d6e8df}.summary{background:#fff2c4;color:#16382d;padding:13px 15px;border-radius:11px;text-align:center}.worked .center{padding:0;gap:5px}.worked .ask{font-size:18px}.worked .formula{font-size:32px}.worked .formula.compact{font-size:25px}.plot{width:100%;margin:auto;max-height:49vh;min-height:260px;overflow:visible}.plot text{font-family:Arial,sans-serif}.graph{padding:21px 23px 19px;gap:12px}.graph h2,.panel h2{display:flex;align-items:center;gap:10px}.opts{gap:8px;justify-content:center}.opts button{font-size:15px;min-height:40px;padding:9px 12px;border-radius:10px}.opts .active{background:#edf7ec;border-color:#c6e0cf}.opts button:not(.active){color:#637369;text-decoration:line-through}.sw{height:4px;border-radius:2px;width:20px;background:#01845e}.sw.dash{border-top:3px dashed #dc7533;background:none}.sw.dot{border:2px solid #805618;background:#ffca57;height:12px;width:12px;border-radius:50%}.below{margin:19px auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.plain{background:none;border-color:transparent;color:#356457}.qa{margin:auto 0;display:grid;gap:20px;text-align:center}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices button{padding:14px 10px;min-height:68px;justify-content:start;text-align:left;line-height:1.3}.choices .right,.good{background:#e4f7dd;border-color:#50a16c;color:#175532}.choices .wrong,.bad{background:#fff0df;border-color:#d7843b;color:#864112}.feedback{border-radius:10px;padding:12px 15px;font-weight:550}.wide{width:100%}.stack{display:grid;gap:14px}.small{font-size:14px}.panel .divider{height:1px;background:var(--edge)}.note{border-left:3px solid #56a884;padding:8px 12px;background:#f0f7ee}.bar{height:7px;border-radius:6px;background:#d7e7d8;overflow:hidden}.bar div{height:100%;background:#168460}.test{max-width:980px;margin:0 auto}.test .formula{color:var(--deep);font-size:clamp(28px,3vw,46px)}.test .step .num{background:#dff1e2;color:#19583c}.test .step p{color:#426458}.test .center{padding:0}.test .choices button{font-size:18px}.test .summary{font-size:24px}footer{text-align:center;font-size:14px;color:#678176;padding:14px 0 24px}.shade{position:fixed;z-index:12;inset:0;background:#05271f77;display:grid;place-items:center;padding:18px}.modal{width:min(760px,100%);max-height:92dvh;overflow:auto;box-shadow:0 24px 60px #00140b45}.modal .spread:first-child{position:sticky;top:-24px;background:white;z-index:3;padding:10px 0}.idx{padding:10px 14px;text-align:left;justify-content:start}.idx span:last-child{margin-left:auto}details{padding:12px 0;border-bottom:1px solid var(--edge)}summary{cursor:pointer;font-weight:650}.stack input,textarea{border:1px solid var(--edge);border-radius:8px;padding:10px;max-width:100%}input[type=range]{accent-color:#087858;width:100%}.control label{font-weight:650}.control output{background:#e5f1e3;border-radius:6px;min-width:44px;text-align:center}.control{display:grid;grid-template-columns:150px 1fr 46px;gap:12px;align-items:center}.lab .math{font-size:clamp(25px,2.5vw,40px)}.lab .plot{max-height:56vh}.color2{color:#8353ba}.keyline{background:#eef6ed;padding:14px;border-radius:10px}.keyline p{margin-top:6px}@keyframes appear{from{opacity:.2;transform:translateY(6px)}}@media(max-width:1100px){.wrap{width:96%}.tools button,.modes button{padding:9px}.tools,.modes{gap:4px}.tabs button{font-size:14px;gap:5px}.panel{padding:18px}.grid{gap:14px}.chalk{min-height:415px}.actions button,.opts button{padding:8px;font-size:15px}.brand{font-size:21px}.brand svg{width:31px}.actions{gap:7px}.opts{gap:5px}.heading{margin:20px auto}.tabs{margin-top:16px}.tools .icon,.modes .icon{width:18px}}@media(max-width:900px){.tools .txt,.modes .icon{display:none}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.panel{padding:15px}.choices{grid-template-columns:1fr}.test .choices{grid-template-columns:1fr 1fr}.opts button{font-size:13px}.actions button{font-size:14px}.chalk .actions .icon{display:none}.chalk .actions .square .icon{display:block}.control{grid-template-columns:110px 1fr 38px}}@media(max-width:730px){.grid{grid-template-columns:1fr}.wrap{width:94%}nav{flex-wrap:wrap;padding:10px 0}.modes{order:3;width:100%}.modes button{flex:1;padding:5px;font-size:15px;min-height:38px}.tabs button{font-size:13px;white-space:normal;padding:3px}.tabs .num,.tabs button b{width:20px;height:20px;font-size:12px}.heading,.below{flex-wrap:wrap;gap:14px}.heading{margin:18px auto}.chalk{min-height:340px}.formula{font-size:40px}.plot{min-height:0}.test .choices{grid-template-columns:1fr}.opts{gap:4px}.opts button{padding:7px}.brand{font-size:21px}.pager button{min-height:40px}.heading .tag{font-size:12px}.shade{padding:5px}.wide select{max-width:100%}.actions button{padding:7px}.modal .spread:first-child{top:-15px}.below .muted{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:950px) and (max-height:840px){nav{min-height:62px}.heading{margin:16px auto}.tabs{margin-top:14px}.tabs button{padding:7px 4px}.chalk{min-height:390px;padding:20px 25px}.graph{padding:16px 18px}.graph .plot{max-height:42vh}.below{margin:12px auto}h1{font-size:34px}.worked .step{padding:7px 0}.worked .step p{font-size:16px}.worked .formula{font-size:28px}.worked{gap:10px}.summary{font-size:21px}.actions{padding-top:12px}}.curvePath{animation:appear .25s ease-out}.chalk .summary{font-size:clamp(19px,1.6vw,24px)}
+.check-heading{gap:6px;flex-wrap:wrap}.transfer{background:#f2f8ef;color:#276551;border-color:#d4e6d8;min-height:39px;font-size:14px;padding:7px 11px;gap:6px}.transfer .icon{width:18px;height:18px}.chalk{scroll-margin-top:10px}#board .instruction{white-space:pre-wrap}
+@media(max-width:990px){.check-heading h2{font-size:19px;gap:4px}.transfer{font-size:14px;padding:6px 9px}.check-heading .icon{width:17px}}
+</style><body><header><nav class="wrap" id="top"></nav></header><main class="wrap" id="main"></main><footer>Algebra II &nbsp; · &nbsp; Unit 5 &nbsp; · &nbsp; Instructional design by Hilary Homaii</footer><div id="overlay"></div><div id="board"></div><div id="calc"></div>
+<script>
+const $=id=>document.getElementById(id),paths={
+pen:'M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z',
+board:'M3 18V4h18v14zM8 21h8M12 18v3M6 14l4-5 3 3 4-5',
+calc:'M5 2h14v20H5zM8 5h8v4H8zM9 12h.2M12 12h.2M15 12h.2M9 15h.2M12 15h.2M15 15h.2M9 18h.2M12 18h.2M15 18h.2',
+full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',graph:'M3 3v18h18M7 17Q9 7 21 5',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',eye:'M2 12Q12 -3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',x:'M6 6l12 12M6 18L18 6',bulb:'M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',play:'M7 4v16l12-8z',clock:'M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',check:'M4 12l5 5L20 6',plus:'M5 12h14M12 5v14'};
+function ic(k){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function btn(label,fn,cls='',icon='',title=''){return `<button class="${cls}" onclick="${fn}" ${title?'title="'+title+'" aria-label="'+title+'"':''}>${icon?ic(icon):''}${label}</button>`}
+const B=(i,fn,t)=>btn('',fn,'square',i,t),fmt=(v,n=3)=>Number.isFinite(v)?String(+v.toFixed(n)).replace('-','−'):'undefined',lg=b=>b==Math.E?'ln':b==10?'log':'log<sub>'+baseName(b)+'</sub>',baseName=b=>b==Math.E?'e':b==.5?'½':b,math=s=>'<span class="math">'+s+'</span>',plain=s=>s.replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<sub>(.*?)<\/sub>/g,'_$1').replace(/<br>/g,'   ').replace(/<[^>]*>/g,'');
+const lessons=['Log basics','Graphs','Log rules','Equations','e & ln','Applications'],titles=['Logs as exponents','Graphing logarithms','Laws of logarithms','Solving exponential equations','The natural logarithm','Models & intersections'];
+let mode=0,L=1,N=0,shown=0,answer=false,pick=-1,base=2,vis=[true,true,true],question,examples=[[],[],[],[],[],[]],bank=[];
+function pop(title,html){$('overlay').innerHTML='<div class="shade" onclick="if(event.target===this)closePop()"><section role="dialog" aria-modal="true" class="panel modal"><div class="spread"><h2>'+title+'</h2>'+B('x','closePop()','Close')+'</div>'+html+'</section></div>'}
+function closePop(){$('overlay').innerHTML=''}
+function topbar(){$('top').innerHTML=`<div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M39 27C35 44 6 45 4 23S33 -3 38 15 19 41 12 27 25 6 30 18 16 30 21 20"/></svg> Log Spiral</div><div class="modes">${['Teach','Rapid review','Graph lab'].map((m,i)=>btn(m,'go('+i+')',mode==i?'on':'',['book','bolt','graph'][i])).join('')}</div><div class="tools">${btn('<span class="txt">Board</span>','openBoard()','','pen','Open writing board')+btn('<span class="txt">Calculator</span>','calculator()','','calc','Open calculator')+B('full','full()','Full screen')}</div>`}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{pop('Full screen','Use your browser’s View menu to enter full screen.')}}
+function go(i){stopTime();mode=i;closePop();topbar();render();scrollTo(0,0)}
+function render(){if(mode==0)teach();else if(mode==1)rapid();else lab()}
+function jump(l,n=0){checking=false;originalProgress=null;L=(l+6)%6;N=n;shown=0;answer=false;pick=-1;vis=[true,true,true];go(0)}
+function next(dir){let n=N+dir,l=L;if(n<0){l=(l+5)%6;n=examples[l].length-1}if(n>=examples[l].length){l=(l+1)%6;n=0}jump(l,n)}
+function formula(s){let len=Math.max(...s.split('<br>').map(t=>plain(t).length));return '<div class="formula '+(len>26?'compact':len>14?'long':'')+'">'+s+'</div>'}
+function steps(q,num,show){return (num?'<div>'+q.steps.slice(0,num).map(([a,b],i)=>'<div class="step"><b class="num">'+(i+1)+'</b><div><strong>'+a+'</strong><p>'+b+'</p></div></div>').join('')+'</div>':'')+(show?'<div class="summary">'+q.ans+'</div>':'')}
+function teach(){
+const source=L==1?logExample(N):examples[L][N];
+let q=question=checking?checkQuestion(source):source;
+$('main').innerHTML=`<div class="tabs">${lessons.map((s,i)=>btn('<b>'+(i+1)+'</b>'+s,'jump('+i+')',i==L?'on':'')).join('')}</div>
+<div class="spread heading"><div><div class="tag">Algebra II &nbsp; / &nbsp; Unit 5 &nbsp; / &nbsp; Lesson ${L+1}</div><h1>${titles[L]}</h1></div><div class="row pager">${btn('Example '+(N+1)+' of '+examples[L].length,'menu()','plain','list')+B('left','next(-1)','Previous example')+B('right','next(1)','Next example')}</div></div>
+<div class="grid"><section class="panel chalk ${shown||answer?'worked':''}">
+<div class="spread"><div class="tag">${ic('bulb')} ${q.name}</div>${btn('Annotate','openBoard()','','pen')}</div>
+<div class="center">${formula(q.eq)}<p class="ask">${q.ask}</p></div>
+${steps(q,shown,answer)}
+<div class="actions">${shown<q.steps.length?btn(shown?'Next step':'Show first step','shown++;teach()','lime','play'):btn('Hide steps','shown=0;teach()','lime','check','Hide steps')}${btn(answer?'Hide answer':'Answer','answer=!answer;teach()','answer','eye')+B('reset','shown=0;answer=false;pick=-1;teach()','Reset example')}</div></section>
+${q.g?graphPanel(q.g):q.pair?pairPanel(q.pair):quick(source)}</div>
+<div class="below row">${btn('Formula sheet','formulas()','plain','book')}${q.demo!=null?btn('Show calculator keys','calculator('+q.demo+')','plain','calc'):''}${btn('Test this lesson','startRapid('+(L+1)+')','solid','bolt')}</div>`}
+function menu(){pop('Jump to an example',examples.map((ar,i)=>'<details '+(i==L?'open':'')+'><summary>'+(i+1)+' &nbsp; '+titles[i]+'</summary><div class="stack" style="margin-top:10px">'+ar.map((a,j)=>btn((j+1)+'. '+a.name,'jump('+i+','+j+')','idx')).join('')+'</div></details>').join(''))}
+function quick(q){return '<section class="panel"><div class="spread check-heading"><h2>'+ic('bolt')+' Quick check</h2>'+btn(checking?'Do another':'To board','switchCheck()','transfer',checking?'reset':'board',checking?'Do another':'Transfer Quick check to the green board')+'</div><div class="qa"><p class="ask">' +q.test+'</p>'+formula(q.expr)+choices(q.opts,q.correct,pick,'selectQ')+'</div>'+(pick<0?'<div class="muted">Choose an answer to check your reasoning.</div>':feedback(pick==q.correct,q.why))+'</section>'}
+function selectQ(i){pick=i;teach()}
+function feedback(ok,why){return '<div role="status" class="feedback '+(ok?'good':'bad')+'">'+(ok?'Correct. ':'Try again. ')+why+'</div>'}
+function choices(arr,c,p,f){return '<div class="choices">'+arr.map((s,i)=>btn('<b class="num">'+'ABCD'[i]+'</b><span>'+s+'</span>',f+'('+i+')',p==i?i==c?'right':'wrong':'')).join('')+'</div>'}
+</script>
+<script>
+const pg=(b=base,h=0,k=0,a=1,c=1)=>({b,h,k,a,c}),sign=n=>n?' '+(n>0?'+':'−')+' '+Math.abs(n):'',coef=n=>n==1?'':n==-1?'−':fmt(n);
+function arg(g){return coef(g.c)+'x'+sign(-g.c*g.h)}
+function equation(g){return 'y = '+coef(g.a)+(g.b==Math.E?'ln':g.b==10?'log':'log<sub><em>'+baseName(g.b)+'</em></sub>')+'('+arg(g)+')'+sign(g.k)}
+function points(g){return [[g.h+1/g.c,g.k],[g.h+g.b/g.c,g.k+g.a]]}
+function pt(p){return '('+p.map(x=>fmt(x,2)).join(', ')+')'}
+function domain(g){return 'x '+(g.c>0?'&gt;':'&lt;')+' '+fmt(g.h)}
+function logExample(n,g=[pg(),pg(2,3,1),pg(3,-1,0,1,2),pg(.5,0,0),pg(Math.E,3,0),pg(2,2,1,-2,-1)][n]){
+let {b,h,k,a,c}=g,t=baseName(b),[p,r]=points(g),name=['Two anchor points','Shift the graph','Solve for the input','A decreasing log','Graph the natural log','Reflections & stretch'][n]||'Build a graph',op=arg(g),ans=pt(p)+' &nbsp; and &nbsp; '+pt(r)+'<br>Asymptote &nbsp; x = '+fmt(h)+' &nbsp; · &nbsp; Domain &nbsp; '+domain(g)+'<br>Range &nbsp; all real numbers';
+return {name,eq:equation(g),ask:['Which two inputs make this graph easy to sketch?','Where does the curve move? Find both new points.','What makes the inside equal to 1? What makes it equal to 3?','Does the graph fall or rise as x increases?','Which two values go inside ln? Find the asymptote.','Which side of the asymptote contains the graph?'][n]||'Find two points and the asymptote.',steps:[
+[op+' = 1 &nbsp; ⇒ &nbsp; '+pt(p),(b==.5?'(½)':t)+'⁰ = 1, so the log gives 0.'+(k?' The vertical shift adds '+fmt(k)+'.':'')],
+[op+' = '+t+' &nbsp; ⇒ &nbsp; '+pt(r),(b==.5?'(½)':t)+'¹ = '+t+', so the log gives 1.'+(a!=1||k?' Then apply the outside changes.':'')+(b==Math.E?' Use e ≈ 2.718.':'')],
+[op+' = 0 &nbsp; ⇒ &nbsp; x = '+fmt(h),'Draw the dashed line here. The inside must be positive, so '+domain(g)+'.'],
+[(a*c*Math.log(b)>0?'Increasing':'Decreasing')+' on its domain','Read left to right. The curve approaches the dashed line without touching it.']],ans,g}}
+examples[1]=Array.from({length:6},(_,i)=>logExample(i))
+function plot(fns,bounds,pts=[],asym=[],mini=false,extra=''){
+let [a,b,c,d]=bounds,W=mini?350:540,H=mini?172:354,X=x=>+((x-a)*W/(b-a)).toFixed(3),Y=y=>+((d-y)*H/(d-c)).toFixed(3),sz=mini?12:15,svg='',ln=(x,y,u,v,color,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',txt=(x,y,s,fill='#52685f',anchor='middle',bold=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="'+(bold?700:500)+'" fill="'+fill+'" text-anchor="'+anchor+'">'+s+'</text>',clamp=(x,min,max)=>Math.min(max,Math.max(min,x)),ox=clamp(X(0),0,W),oy=clamp(Y(0),0,H);
+function step(r,n){let u=10**Math.floor(Math.log10(r/n));return [1,2,5,10].find(v=>v*u>=r/n)*u}
+let dx=step(b-a,mini?10:14),dy=step(d-c,mini?6:10)
+for(let i=Math.ceil(a/dx);i<=Math.floor(b/dx)&&i<=Math.ceil(a/dx)+30;i++){let x=X(i*dx);svg+=ln(x,0,x,H,'#dee8e1');if(i&&x>11&&x<W-15)svg+=txt(x,clamp(oy+20,16,H-4),fmt(i*dx,4))}
+for(let i=Math.ceil(c/dy);i<=Math.floor(d/dy)&&i<=Math.ceil(c/dy)+30;i++){let y=Y(i*dy);svg+=ln(0,y,W,y,'#dee8e1');if(i&&y>14&&y<H-9)svg+=txt(clamp(ox-10,28,W-5),y+5,fmt(i*dy,4),undefined,'end')}
+if(c<=0&&d>=0)svg+=ln(0,oy,W,oy,'#435f54',1.6)+txt(W-7,oy-9,'x')
+if(a<=0&&b>=0)svg+=ln(ox,0,ox,H,'#435f54',1.6)+txt(ox+12,15,'y')
+if(ox>15&&oy<H-20)svg+=txt(ox-11,oy+20,'0')
+asym.forEach(x=>{let px=X(x),tx=clamp(px-36,32,W-32);svg+=ln(px,0,px,H,'#dd6826',3,'8 6')+'<rect x="'+(tx-30)+'" y="4" rx="5" width="60" height="26" fill="#fff0df"/>'+txt(tx,22,'x = '+fmt(x),'#a44919','middle',true)})
+for(let [fn,col,inv] of fns){let path='',prev=null;
+for(let i=0;i<=W*3;i++){let v=d-(d-c)*i/(W*3),x=inv?inv(v):a+(b-a)*i/(W*3);if(!inv)v=fn(x);let y=Y(v),ok=Number.isFinite(y)&&Math.abs(y)<H*5&&Math.abs(X(x))<W*3;
+if(ok)path+=(prev===null||Math.abs(prev-y)>H?'M':'L')+X(x)+' '+y;prev=ok?y:null}
+svg+='<svg width="'+W+'" height="'+H+'" overflow="hidden"><path class="curvePath" d="'+path+'" stroke="'+col+'" fill="none" stroke-width="'+(mini?2.2:4.2)+'" stroke-linecap="round"/></svg>'}
+pts.forEach(([x,y,label],i)=>{let px=X(x),py=Y(y),s=label??pt([x,y]),w=s.length*8+20,tx=clamp(px+(px>W-w-12?-1:1)*(w/2+10),w/2+2,W-w/2-2),ty=clamp(py+(i%2?(pts[0][1]<y?-1:1):(pts[1]&&pts[1][1]<y?-1:1))*43,18,H-18);
+svg+='<circle cx="'+px+'" cy="'+py+'" r="'+(mini?4:7.5)+'" stroke="#184234" stroke-width="2.4" fill="#ffcc56"/>';if(!mini&&s)svg+='<rect x="'+(tx-w/2)+'" y="'+(ty-15)+'" rx="7" width="'+w+'" height="30" fill="#fff1c2" stroke="#edd18b"/>'+txt(tx,ty+5,s,'#483909','middle',true)})
+return '<svg role="img" aria-label="Coordinate graph" class="plot" viewBox="0 0 '+W+' '+H+'">'+svg+extra+'</svg>'}
+function logPlot(g){let {a,b,c,h,k}=g,ps=points(g),xx=ps.map(p=>p[0]),yy=ps.map(p=>p[1]),lo=Math.min(-2,h-2,...xx.map(x=>Math.floor(x)-2)),hi=Math.max(6,h+2,...xx.map(x=>Math.ceil(x)+2)),bot=Math.min(-4,k-3,...yy.map(y=>y-2)),top=Math.max(4,k+3,...yy.map(y=>y+2));
+if(hi-lo<11)hi+=11-(hi-lo);if(c<0&&lo<-4)hi=Math.max(4,h+2);
+return plot(vis[0]?[[x=>a*Math.log(c*(x-h))/Math.log(b)+k,'#00835d',y=>h+b**((y-k)/a)/c]]:[],[lo,hi,bot,top],vis[1]?ps:[],vis[2]?[h]:[])}
+function bselect(b,action){return '<label class="row">Base <select aria-label="Base" onchange="'+action+'">'+[2,3,4,5,10,Math.E,.5].map(v=>'<option value="'+v+'" '+(b==v?'selected':'')+'>'+baseName(v)+'</option>').join('')+'</select></label>'}
+function toggle(i){vis[i]=!vis[i];render()}
+function graphPanel(g){return '<section class="panel graph"><div class="spread"><h2>'+ic('graph')+' Live graph</h2>'+(mode==0&&N===0?bselect(g.b,'base=+this.value;shown=0;answer=false;teach()'):btn(mode==2?'Annotate':'Explore',mode==2?'openBoard()':'explore()','plain',mode==2?'pen':'graph'))+'</div>'+logPlot(g)+'<div class="opts">'+['Curve','Points','Asymptote'].map((s,i)=>btn('<i class="sw '+['','dot','dash'][i]+'"></i>'+s,'toggle('+i+')',vis[i]?'active':'')).join('')+'</div></section>'}
+let custom=pg(2),work=false;
+function explore(){custom={...question.g};work=false;go(2)}
+function adjust(k,v){custom[k]=+v;if(!custom[k]&&['c','a'].includes(k))custom[k]=1;work=false;lab()}
+function lab(){let g=custom;question=logExample(7,g);$('main').innerHTML=`<div class="heading spread"><div><div class="tag">Explore &nbsp; / &nbsp; Predict &nbsp; / &nbsp; Check</div><h1>Graph lab</h1></div>${btn('Reset','custom=pg(2);vis=[true,true,true];work=false;lab()','','reset')}</div>
+<div class="grid lab"><section class="panel"><div class="spread"><h2>Build a log</h2>${bselect(g.b,"adjust('b',this.value)")}</div><center>${math(equation(g))}</center><div class="divider"></div>
+${[['h','Shift right',-4,4],['k','Shift up',-3,3],['a','Outside factor',-3,3],['c','Inside factor',-3,3]].map(([key,name,min,max])=>'<div class="control"><label for="s'+key+'">'+name+'</label>'+(key=='a'||key=='c'?'<select id="s'+key+'" onchange="adjust(\''+key+'\',this.value)">'+[-3,-2,-1,1,2,3].map(v=>'<option '+(g[key]==v?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input id="s'+key+'" type="range" min="'+min+'" max="'+max+'" value="'+g[key]+'" oninput="this.nextElementSibling.value=this.value" onchange="adjust(\''+key+'\',this.value)">')+'<output>'+g[key]+'</output></div>').join('')}
+<div class="note">Set the inside to 1 and the base for the two points. Set it to 0 for the asymptote. Which side is allowed?</div>
+<div class="row">${btn('Predict','vis=[false,false,false];work=false;lab()','','eye')+btn(work?'Hide work':'Check graph','work=!work;vis=[true,true,true];lab()','solid','check')}</div></section>${graphPanel(g)}</div><div class="test">${work?steps(question,4,true):''}</div>`}
+const pairs=[
+['ln(X-3)','0.5X^2-2.5X',x=>Math.log(x-3),x=>.5*x*x-2.5*x,[1,8,-5,4],[3.051143,5.315963],'ln(x − 3)','0.5x² − 2.5x'],
+['ln(X+2)','0.75X-0.8',x=>Math.log(x+2),x=>.75*x-.8,[-4,6,-4,4],[-1.891217,3.287002],'ln(x + 2)','0.75x − 0.8'],
+['3e^(X)-5','ln((X+5)/3)',x=>3*Math.exp(x)-5,x=>Math.log((x+5)/3),[-6,3,-6,3],[-4.979365,.629388],'3eˣ − 5','ln((x + 5)/3)']]
+function pairPanel(id){let p=pairs[id-1];return '<section class="panel graph"><div class="spread"><h2>'+ic('graph')+' Intersections</h2>'+btn('TI-84 guide','calculator('+(id+4)+')','plain','calc')+'</div><div class="row"><b style="color:#00835d">f(x) = '+p[6]+'</b><b class="color2">g(x) = '+p[7]+'</b></div>'+plot([[p[2],'#00835d'],[p[3],'#8353ba']],p[4],answer||shown>=3?p[5].map(x=>[x,p[3](x)]):[])+'<div class="muted">Find every crossing. Each x-coordinate solves f(x) = g(x).</div></section>'}
+</script>
+<script>
+function add(l,name,eq,ask,ans,work,quiz,demo,pair){let [test,expr,opts,why]=quiz||[],arr=opts?.split('|'),correct=arr?((examples[l-1].length*3+l)%arr.length):0;if(arr)arr.splice(correct,0,arr.shift());examples[l-1].push({l,name,eq,ask,ans,steps:work.map(s=>s.split('~')),test,expr,opts:arr,correct,why,demo,pair})}
+add(1,'Think in powers','log<sub>5</sub>(125)','What exponent turns 5 into 125?','log<sub>5</sub>(125) = 3',['5<sup>?</sup> = 125~Keep the base. The missing exponent is the answer.','5 · 5 · 5 = 125~Count the three factors of 5.'],['Evaluate without a calculator.','log<sub>3</sub>(81)','4|3|27|9','Count how many factors of 3 produce 81.'])
+add(1,'Switch forms','7³ = 343','Write this as a logarithmic equation.','log<sub>7</sub>(343) = 3',['b<sup>p</sup> = M ⇔ log<sub>b</sub>(M) = p~The base and the exponent keep their jobs.','b = 7, M = 343, p = 3~Read it aloud. Seven to what power is 343?'],['Which exponential equation matches?','log<sub>4</sub>(64) = 3','4³ = 64|3⁴ = 64|64³ = 4|4⁶⁴ = 3','Read the subscript as the base and the right side as the exponent.'])
+add(1,'Negative exponents','log<sub>3</sub>(1/81)','How can a positive base produce a fraction?','−4',['3<sup>p</sup> = 1/81~Write the logarithm in exponential form.','1/81 = 1/3⁴ = 3<sup>−4</sup>~A negative exponent takes the reciprocal.'],['What is the exponent?','log<sub>2</sub>(1/8)','−3|3|−4|½','The reciprocal of 2³ is 2⁻³.'])
+add(1,'Estimate first','log<sub>4</sub>(300)','Between which two consecutive integers does it fall?','4 &lt; log<sub>4</sub>(300) &lt; 5',['4⁴ = 256 and 4⁵ = 1,024~Look for powers on either side of 300.','256 &lt; 300 &lt; 1,024~Base 4 is greater than 1, so the order stays the same.'],['Where does this value lie?','log<sub>3</sub>(50)','Between 3 and 4|Between 2 and 3|Between 4 and 5|Between 5 and 6','Compare 50 with 27 and 81.'])
+add(1,'Find the base','y = log<sub>b</sub>(x)','The graph goes through (243, 5). What is b?','b = 3',['5 = log<sub>b</sub>(243)~Substitute x = 243 and y = 5.','b⁵ = 243 = 3⁵~Take the fifth root. A log base is positive and cannot be 1.'],['Which base fits the point (64, 3)?','y = log<sub>b</sub>(x)','4|8|2|3','You need a positive number whose cube is 64.'])
+add(3,'Expand a product','log<sub>3</sub>(81x⁴)','For x > 0, expand and simplify.','4 + 4 log<sub>3</sub>(x)',['log<sub>3</sub>(81) + log<sub>3</sub>(x⁴)~Split a product into a sum.','4 + 4 log<sub>3</sub>(x)~Since 3⁴ = 81, the first log is 4. Bring the exponent down.'],['Expand for x > 0.','ln(5x²)','ln 5 + 2 ln x|5 + 2 ln x|2 ln(5x)|ln 5 · 2 ln x','Split the factors first. Only x is squared.'])
+add(3,'Condense a difference','3 log<sub>2</sub>(x) − log<sub>2</sub>(7)','Make one logarithm for x > 0.','log<sub>2</sub>(x³/7)',['log<sub>2</sub>(x³) − log<sub>2</sub>(7)~Move the coefficient up as a power.','log<sub>2</sub>(x³/7)~Subtracting logs of the same base means dividing inside.'],['Write as one log for a, b > 0.','2 ln a + ln b','ln(a²b)|ln(2ab)|ln(a² + b)|ln(ab²)','Move the 2 to the exponent of a, then multiply.'])
+add(3,'In terms of k','log<sub>2</sub>(3) = k','Write log₂(24) in terms of k. No decimals.','3 + k',['24 = 8 · 3 = 2³ · 3~Build the target from a power of the base and the given number.','log<sub>2</sub>(8) + log<sub>2</sub>(3)~Split the product. Replace the second log with k.','2<sup>3+k</sup> = 8 · 3 = 24~Check by returning to exponential form.'],['If log₂(3) = k, express this in terms of k.','log<sub>2</sub>(27)','3k|k + 3|k³|27k','Write 27 as 3³ and use the power law.'])
+add(3,'Where does 3k come from?','log<sub>5</sub>(m) = k','Express log₅(m³/25) in terms of k.','3k − 2',['log<sub>5</sub>(m³) − log<sub>5</sub>(25)~Split the quotient into a difference.','3 log<sub>5</sub>(m) − 2~Use the power law and recognize 5².','5<sup>3k − 2</sup> = (5<sup>k</sup>)³ / 25 = m³/25~Raise the base to your result to check.'],['If ln a = k, simplify.','ln(a³e²)','3k + 2|3k − 2|k³ + 2|6k','Split the product, then use ln(e²) = 2.'])
+add(3,'Spot the trap','log(x + 5)','Can you split this into log x + log 5?','No. The product law requires multiplication.',['Let x = 1.~A single counterexample is enough.','log(6) ≠ log(1) + log(5)~The right side equals log(5).'],['Which expression can be split into a sum of logs for x > 0?','Choose one','log(5x)|log(x + 5)|log(x − 5)|log(x/5)','Look for a product of positive factors.'])
+add(4,'Common logs on both sides','6<sup>x</sup> = 250','Solve for x to the nearest hundredth.','x = log(250) / log(6) ≈ 3.08',['log(6<sup>x</sup>) = log(250)~Take the common log of each positive side.','<em>x</em> log(6) = log(250)~The power law moves x to the front.','x = log(250) / log(6)~Divide by log(6). Keep all digits until the end.'],['Which first line is correct?','7<sup>x</sup> = 50','x log 7 = log 50|log x = 50/7|x = log(50/7)|7 log x = log 50','Take log on both sides. The exponent becomes the multiplier.'],0)
+add(4,'Isolate the power','4 · 2<sup>x</sup> = 176','Which operation should come first? Solve to the nearest hundredth.','x = log(44) / log(2) ≈ 5.46',['2<sup>x</sup> = 176 / 4 = 44~Divide both sides by 4.','log(2<sup>x</sup>) = log(44)~Take common logs.','x log(2) = log(44)~Divide by log(2) to isolate x.'],['Which value belongs inside the first log in the numerator?','3 · 5<sup>x</sup> = 60','20|60|5|3','Divide 60 by 3 before taking logs.'],1)
+add(4,'Use a common base','25<sup>x + 1</sup> = 125<sup>x</sup>','Can we solve without a calculator?','x = 2',['5<sup>2(x + 1)</sup> = 5<sup>3x</sup>~Write 25 and 125 as powers of 5.','2x + 2 = 3x~Equal powers of the same base have equal exponents.','2 = x~Subtract 2x from both sides.'],['Find the zero.','2<sup>3x − 4</sup> − 64 = 0','10/3|2|6|4/3','Match 3x − 4 to the exponent in 64 = 2⁶.'])
+add(4,'Change of base','log<sub>3</sub>(50)','Use the LOG key to evaluate to the nearest hundredth.','log(50) / log(3) ≈ 3.56',['3<sup>x</sup> = 50~Name the missing exponent x.','x log(3) = log(50)~Use the power law after taking logs.','x = log(50) / log(3)~Argument on top, base underneath.'],['Which ratio equals log₇(20)?','Choose a ratio','ln(20)/ln(7)|ln(7)/ln(20)|log(20/7)|log(7)/ln(20)','Use the same kind of log above and below.'],2)
+add(5,'Undo the exponential','ln(e⁹) &nbsp; ··· &nbsp; e<sup>ln(5x)</sup>','Simplify each expression. What restriction is needed?','9 &nbsp; and &nbsp; 5x, with x &gt; 0',['ln(e⁹) = 9~Natural log means log base e. It returns the exponent.','e<sup>ln(5x)</sup> = 5x~The operations undo each other when the argument is positive.','5x &gt; 0 ⇒ x &gt; 0~The original log controls the domain.'],['Evaluate.','ln(e<sup>−6</sup>)','−6|6|1/6|Undefined','The argument e⁻⁶ is positive. Its exponent is negative.'])
+add(5,'Solve with ln','7e<sup>2t</sup> = 21','Find the exact value of t.','t = ln(3) / 2 ≈ 0.5493',['e<sup>2t</sup> = 3~Divide both sides by 7.','ln(e<sup>2t</sup>) = ln(3)~Take ln on both sides.','2t = ln(3)~Divide the whole right side by 2.'],['Find t.','e<sup>4t</sup> = 9','ln(9)/4|4 ln(9)|ln(9/4)|9/4','Taking ln gives 4t = ln(9).'],3)
+add(5,'What is e?','(1 + 1/n)<sup>n</sup>','Start with $1 at 100% annual interest. What happens as compounding gets more frequent for one year?','The balance approaches e ≈ 2.71828 dollars.',['n = 1 gives $2.00~Interest is added once at the end of the year.','n = 12 gives about $2.6130~Each month earns 1/12 of the annual rate.','n = 365 gives about $2.7146~As n grows without bound, the balance tends to e.'],['Find the y-intercept.','y = 8e<sup>x</sup> − 3','(0, 5)|(0, 8)|(0, −3)|(5, 0)','Use x = 0 and e⁰ = 1.'])
+add(5,'Find the inverse','f(x) = e<sup>5x</sup>','Find the inverse and its domain.','f<sup>−1</sup>(x) = ln(x) / 5, &nbsp; x &gt; 0',['x = e<sup>5y</sup>~Exchange x and y.','ln(x) = 5y~Take ln on both sides.','y = ln(x) / 5~The original outputs are positive. They become the inverse inputs.'],['What undoes f?','f(x) = 3eˣ − 5','ln((x + 5)/3)|ln(x + 5)/3|ln(3x − 5)|3 ln(x) − 5','Add 5, divide by 3, then take ln.'])
+add(6,'Fluency • solve for k','y = 13e<sup>kx</sup>','The graph contains (4, 35). Find k to the nearest thousandth.','k = ln(35/13) / 4 ≈ 0.248',['35 = 13e<sup>4k</sup>~Substitute 4 for x and 35 for y.','35/13 = e<sup>4k</sup>~Divide by the initial value.','ln(35/13) = 4k~Take ln, then divide by 4.','13e<sup>4 · ln(35/13)/4</sup> = 35~Use the unrounded k to verify the point.'],['The graph passes through (8, 90). Which expression gives k?','y = 40e<sup>kx</sup>','ln(90/40)/8|ln(40/90)/8|8 ln(90/40)|ln(90/8)/40','Divide the output by 40, take ln, then divide by the input.'],4)
+pairs.forEach((p,i)=>add(6,['Find every intersection','Log meets a line','Inverse intersections'][i],'f(x) = '+p[6]+'<br>g(x) = '+p[7],'Solve f(x) = g(x) to the nearest hundredth.','x ≈ '+fmt(p[5][0],2)+' and x ≈ '+fmt(p[5][1],2),['x &gt; '+['3','−2','−5'][i]+'~The logarithm restricts the common domain.','Y₁ = '+p[6]+'<br>Y₂ = '+p[7]+'~Enter both functions. Look for two crossings.','2nd · TRACE · 5 (intersect)~Confirm each curve with ENTER. Move near one crossing and press ENTER. Repeat near the other.','x ≈ '+fmt(p[5][0],4)+', '+fmt(p[5][1],4)+'~Read the x-values. Round only at the end.'],null,5+i,i+1))
+add(6,'Continuous interest • find t','A(t) = 1250e<sup>0.045t</sup>','How many years until the original deposit doubles? Round to the nearest tenth.','t = ln(2) / 0.045 ≈ 15.4 years',['2500 = 1250e<sup>0.045t</sup>~Double the starting amount to get your target.','2 = e<sup>0.045t</sup>~Divide by 1,250. The starting amount cancels.','ln(2) = 0.045t~Take ln and divide by the rate.'],['At a continuous rate of 4.25%, how many years to triple?','A = Pe<sup>0.0425t</sup>','25.8 years|16.3 years|70.6 years|2.6 years','Triple means A/P = 3. Compute ln(3) ÷ 0.0425.'],8)
+add(6,'Quarterly compounding','A = P(1 + r/n)<sup>nt</sup>','Invest $7,200 at 4.2% compounded quarterly. Find the balance in 11 years.','$11,400.67',['P = 7200, r = 0.042, n = 4, t = 11~Quarterly means four interest periods each year.','A = 7200(1 + 0.042/4)<sup>4 · 11</sup>~Divide the annual rate by 4 and count 44 periods.','A = 7200(1.0105)⁴⁴~Round to cents only after evaluating the power.'],['Which formula finds time for periodic compounding?','A = P(1 + r/n)<sup>nt</sup>','ln(A/P) / [n ln(1 + r/n)]|ln(A/P) / r|n ln(A/P) / r|ln(A) / ln(P)','Divide by P. Take ln and bring down the entire exponent nt.'],9)
+add(6,'Average rate of change','P(t) = 10e<sup>0.148t</sup>','A rabbit population follows this model. Find the average monthly change in the first year.','About 4.1 rabbits per month',['P(0) = 10~Start at month 0.','P(12) = 10e<sup>1.776</sup> ≈ 59.06~Find the population at month 12.','[P(12) − P(0)] / 12~Divide the change in population by the elapsed months.'],['Which factor multiplies the population each month?','P(t) = 10e<sup>0.148t</sup>','e^(0.148) ≈ 1.160|0.148|1.148|10','The monthly multiplier is e raised to the continuous monthly rate.'])
+add(6,'Periodic interest • find t','A = 2000(1 + 0.06/12)<sup>12t</sup>','At 6% compounded monthly, how long does it take $2,000 to reach $3,000? Round to the nearest tenth of a year.','t = ln(1.5) / [12 ln(1.005)] ≈ 6.8 years',['1.5 = (1.005)<sup>12t</sup>~Divide by 2,000 and simplify the growth factor.','ln(1.5) = 12t ln(1.005)~Take natural logs and move the entire exponent down.','t = ln(1.5) / [12 ln(1.005)]~Divide by both 12 and ln(1.005). Use parentheses around the denominator.'],['Which exponent counts monthly periods over t years?','A = P(1 + r/12)<sup>?</sup>','12t|t/12|12 + t|t','There are twelve interest periods in each year.'],11)
+function formulas(){pop('Formula sheet',[
+['Log definition','log<sub>b</sub>(M) = p ⇔ b<sup>p</sup> = M','M > 0, b > 0 and b ≠ 1. The output p can be any real number.'],
+['Graph anchors','y = a log<sub>b</sub>(u) + k','Use u = 1 and u = b. The outputs are k and a + k. For linear u with nonzero slope and a ≠ 0, solve u = 0 for the asymptote and u > 0 for the domain.'],
+['Product','log<sub>b</sub>(MN) = log<sub>b</sub>(M) + log<sub>b</sub>(N)','Use positive arguments M and N for these laws.'],
+['Quotient','log<sub>b</sub>(M/N) = log<sub>b</sub>(M) − log<sub>b</sub>(N)','Keep the order of the arguments.'],
+['Power','log<sub>b</sub>(M<sup>p</sup>) = p log<sub>b</sub>(M)','A sum inside a log cannot be split this way.'],
+['Change of base','log<sub>b</sub>(M) = log(M) / log(b)','You can also use ln in both places.'],
+['Natural logarithm','ln(e<sup>x</sup>) = x &nbsp; · &nbsp; e<sup>ln x</sup> = x for x > 0','Common log has base 10. Natural log has base e.'],
+['Continuous growth','A = Pe<sup>rt</sup> &nbsp; · &nbsp; t = ln(A/P) / r','Use a decimal rate and matching units. To solve for time, r ≠ 0.'],
+['Periodic interest','A = P(1 + r/n)<sup>nt</sup>','n is the number of compounding periods per year.'],
+['Find time','t = ln(A/P) / [n ln(1 + r/n)]','For periodic interest with positive balances and nonzero rate.']
+].map(([n,f,t],i)=>{formBank[i]=f;return '<div class="keyline"><div class="spread"><b>'+n+'</b>'+btn('Board','fromFormula('+i+')','plain','pen')+'</div>'+math(f)+'<p>'+t+'</p></div>'}).join(''))}
+let formBank=[]
+</script>
+<script>
+function card(l,ask,eq,ans,wrong,why){bank.push({l,ask,eq,ans,wrong:wrong.split('|'),why})}
+for(let list of examples)for(let q of list)if(q.opts)card(q.l,q.test,q.expr,q.opts[q.correct],q.opts.filter((_,i)=>i!=q.correct).join('|'),q.why)
+card(1,'Evaluate mentally.','log<sub>5</sub>(125)','3','5|25|−3','5³ = 125.')
+card(1,'What is the missing exponent?','log(0.01)','−2','2|−1|0.1','10⁻² = 1/100.')
+card(1,'Which value is undefined over the reals?','Choose one','log(0)','log(1)|log(0.5)|ln(e)','The argument must be positive. A positive fraction is allowed.')
+card(1,'Evaluate without a calculator.','125<sup>2/3</sup>','25','5|15|625','Cube root first, then square 5.')
+card(2,'Choose the two anchor points.','y = log<sub>2</sub>(x)','(1, 0) and (2, 1)','(0, 1) and (1, 2)|(0, 0) and (2, 1)|(1, 1) and (2, 0)','2⁰ = 1 and 2¹ = 2.')
+card(2,'Which two values should go inside the log?','y = log<sub>5</sub>(x − 3)','1 and 5','0 and 1|3 and 5|4 and 8','Use 1 and the base. The corresponding x-values are 4 and 8.')
+card(2,'Find the vertical asymptote.','y = log<sub>3</sub>(2x − 6) + 4','x = 3','x = −3|y = 4|x = 6','Solve 2x − 6 = 0. The outside +4 shifts the height.')
+card(2,'Find the domain.','y = ln(5 − x)','x < 5','x > 5|x ≥ 5|x < −5','5 − x > 0 means x < 5. The endpoint is excluded.')
+card(2,'Identify the x-intercept.','y = log<sub>7</sub>(x + 2)','(−1, 0)','(1, 0)|(−2, 0)|(0, 1)','Set the log equal to zero. Then x + 2 = 7⁰ = 1.')
+card(2,'Which point is on this graph?','y = 2 log<sub>3</sub>(x − 1) + 4','(4, 6)','(3, 1)|(1, 4)|(4, 5)','At x = 4, the inside is 3, so the output is 2(1) + 4.')
+card(2,'What is the range?','y = ln(x − 3) + 1','All real numbers','y > 0|y > 1|y > 3','The input is restricted. Log outputs include zero and negative numbers.')
+card(2,'Which description is correct?','y = log<sub>½</sub>(x)','Decreasing for x > 0','Increasing for x > 0|Decreasing for x < 0|Increasing for all x','From (½, 1) to (1, 0), the output falls as x increases.')
+card(2,'Find the asymptote.','y = ln(x + 7) − 2','x = −7','x = 7|y = −2|x = 2','Set x + 7 equal to zero.')
+card(2,'Find the domain.','y = log<sub>2</sub>(3x + 9)','x > −3','x > 3|x ≥ −3|x < −3','Solve 3x + 9 > 0.')
+card(3,'If log₂(3) = k, express this in terms of k.','log<sub>2</sub>(72)','3 + 2k','2 + 3k|3k|8 + 2k','72 = 2³ · 3². Add the logs of the factors.')
+card(3,'If log₃(2) = k, simplify.','log<sub>3</sub>(8/9)','3k − 2','3k + 2|2k − 3|k³ − 2','Write the argument as 2³/3².')
+card(3,'Evaluate using the quotient law.','log<sub>4</sub>(48) − log<sub>4</sub>(3)','2','4|16|3','48/3 = 16 and 4² = 16.')
+card(3,'Expand for x > 0.','log<sub>4</sub>(x/64)','log₄(x) − 3','log₄(x) + 3|log₄(x) − 64|3 − log₄(x)','64 = 4³. Subtract the denominator’s logarithm.')
+card(4,'Solve to the nearest hundredth.','6<sup>x</sup> = 250','3.08','3.81|0.32|41.67','x = log(250)/log(6). Check that 6³ < 250 < 6⁴.')
+card(4,'Find x to the nearest hundredth.','4 · 2<sup>x</sup> = 176','5.46','7.46|4.46|44','Divide by 4, then calculate log(44)/log(2).')
+card(4,'Solve by matching bases.','25<sup>x+1</sup> = 125<sup>x</sup>','2','3|−2|½','Use 5 as the common base. Solve 2(x + 1) = 3x.')
+card(5,'Find the y-intercept.','y = 10e<sup>x+1</sup>','(0, 10e)','(0, 10)|(0, 11)|(1, 0)','At x = 0, the exponent is still 1.')
+card(5,'Solve for t.','7e<sup>2t</sup> = 21','ln(3)/2','ln(21)/2|2 ln(3)|ln(3/2)','Divide by 7 before applying ln. Then divide by 2.')
+card(5,'Simplify for x > 0.','e<sup>ln(5x)</sup>','5x','ln(5x)|5|e⁵ˣ','The exponential and natural logarithm are inverse operations.')
+card(6,'How long to double at a continuous rate of 4.5%?','A = Pe<sup>0.045t</sup>','15.4 years','22.2 years|1.5 years|44.4 years','Use ln(2)/0.045 and round to the nearest tenth.')
+card(6,'The graph contains (4, 35). Find k.','y = 13e<sup>kx</sup>','0.248','0.095|0.137|0.335','Divide ln(35/13) by 4. Round only the final result.')
+card(6,'How many solutions are there?','ln(x + 2) = 0.75x − 0.8','2','0|1|3','The crossings occur at x ≈ −1.89 and x ≈ 3.29. See Lesson 6, example 3.')
+card(6,'A quantity halves every 3 hours. How much is left after 12 hours?','A(t) = 480(½)<sup>t/3</sup>','30 units','120 units|60 units|15 units','Four half-lives give 480/16 = 30.')
+card(6,'Find the balance after 11 years.','7200(1 + 0.042/4)<sup>44</sup>','$11,400.67','$10,526.40|$11,200.00|$7,509.00','Use all 44 quarterly periods before rounding to cents.')
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let deck=[],ri=0,filter=0,timer=null,seconds=0,duration=0,done=false;
+function startRapid(l=0){filter=l;ri=0;done=false;let buckets=lessons.map((_,i)=>shuffle(bank.filter(q=>q.l==i+1))),arr=[];while(buckets.some(x=>x.length))for(let b of buckets)if(b.length)arr.push(b.pop());deck=arr.filter(x=>!l||x.l==l).map(q=>({...q,opts:shuffle([q.ans,...q.wrong]),p:-1,show:false}));seconds=duration;go(1);if(duration)runTime()}
+function stopTime(){clearInterval(timer);timer=null}
+function runTime(){stopTime();if(!duration||mode!=1||done||deck[ri].show)return;if(!seconds)seconds=duration;timer=setInterval(()=>{seconds--;if($('tick'))$('tick').textContent=seconds?seconds+' s':'Time!';if(seconds<=0){stopTime();rapid()}},1000);rapid()}
+function rp(i){stopTime();if(i<0)return;ri=i;done=i>=deck.length;seconds=duration;rapid();if(duration&&!done)runTime()}
+function respond(i){let q=deck[ri];if(q.show)return;stopTime();q.p=i;q.show=true;rapid()}
+function rapid(){
+if(!deck.length)return startRapid();
+let count=deck.filter(q=>q.opts[q.p]==q.ans).length,attempt=deck.filter(q=>q.p>=0).length;
+let q=question=deck[ri],select='<select aria-label="Lesson filter" onchange="startRapid(+this.value)">'+['All lessons',...lessons].map((v,i)=>'<option value="'+i+'" '+(filter==i?'selected':'')+'>'+v+'</option>').join('')+'</select>',head='<div class="heading spread"><div><div class="tag">Algebra II &nbsp; / &nbsp; Unit 5</div><h1>Rapid review</h1></div><div class="row">'+select+'<select aria-label="Time per question" onchange="duration=+this.value;seconds=duration;runTime();rapid()">'+[0,15,30,60,90].map(x=>'<option value="'+x+'" '+(x==duration?'selected':'')+'>'+(x?x+' seconds':'No timer')+'</option>').join('')+'</select>'+btn('Shuffle','startRapid(filter)','','reset')+'</div></div>'
+if(done){$('main').innerHTML=head+'<section class="panel test"><h2>'+count+' correct out of '+attempt+' attempted</h2><p>'+(deck.length-attempt)+' unanswered or revealed. Select any question to review it.</p>'+btn('New round','startRapid(filter)','solid','bolt')+keyHTML()+'</section>';return}
+let correct=q.opts.indexOf(q.ans);
+$('main').innerHTML=head+`<section class="test panel"><div class="spread row"><b>Question ${ri+1} of ${deck.length} &nbsp; · &nbsp; ${lessons[q.l-1]}</b><div class="row">${duration?btn('<span id="tick">'+(seconds?seconds+' s':'Time!')+'</span>',timer?'stopTime();rapid()':'runTime()','',timer?'clock':'play'):''}<b>${count} / ${attempt} correct</b></div></div><div class="bar"><div style="width:${(ri+1)*100/deck.length}%"></div></div><div class="center"><p class="ask">${q.ask}</p>${formula(q.eq)}</div>
+${choices(q.opts,correct,q.p,'respond')}
+${q.show?'<div role="status" class="feedback '+(q.p==correct?'good':q.p<0?'note':'bad')+'"><b>'+(q.p==correct?'Correct! ':'')+'Answer &nbsp; '+esc(q.ans)+'</b><p>'+esc(q.why)+'</p></div>':''}
+<div class="spread row">${btn('Annotate','openBoard()','plain','pen')+btn(q.show?'Retry':'Reveal answer',q.show?'deck[ri].show=false;deck[ri].p=-1;rp(ri)':'respond(-1)','','eye')}<div class="row">${ri?B('left','rp(ri-1)','Previous question'):''}${btn(ri+1==deck.length?'Finish':'Next question','rp(ri+1)','solid')}</div></div></section><div class="below test">${btn('Answer key','stopTime();rapid();pop(\'Answer key\',keyHTML())','plain','list')+btn('Formula sheet','formulas()','plain','book')+btn('End round','rp(deck.length)','plain','check')}</div>`}
+function keyHTML(){return deck.map((q,i)=>'<div class="keyline">'+btn((i+1)+'. '+q.ask,'closePop();rp('+i+')','plain')+'<div>'+math(q.eq)+' &nbsp; <b>'+esc(q.ans)+'</b></div><p>'+esc(q.why)+'</p></div>').join('')}
+</script>
+<style>
+#board:empty,#calc:empty{display:none}#board{position:fixed;inset:0;z-index:18;background:#ebf1e6;display:flex;flex-direction:column;padding:12px;overflow:auto;gap:10px}#board button{padding:9px 12px;min-height:42px}#board .ink{padding:6px;border-radius:50%;width:40px;height:40px;min-height:40px;border:3px solid white;box-shadow:0 0 0 1px #c6d1c5}#board .ink.sel{box-shadow:0 0 0 3px #173629}.paper{flex:1;min-height:340px;position:relative;background-color:white;border-radius:12px;overflow:hidden;border:1px solid #cbdacf}.paper.squares{background-image:linear-gradient(#c6dfdc66 1px,transparent 1px),linear-gradient(90deg,#c6dfdc66 1px,transparent 1px);background-size:32px 32px}.paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.written{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(24px,3.5vw,64px)/1.4 Georgia,serif;padding:2.2%;width:100%;color:#10392e}.paper.withGraph .written{width:49%;font-size:clamp(22px,2.8vw,50px)}.paper .plot{position:absolute;width:50%;right:1%;top:8%;background:#ffffffdf;max-height:85%}.editline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.editline textarea{flex:1;min-width:220px}#board select{max-width:220px}#board .instruction{font-size:15px;font-weight:600;padding:8px 2.2%}
+</style><script>
+let sheets={},sheet,boardId,pen='#183a67',weight=4,eraser=false,down=null,canvas,ctx,ro,gridOn=true,boardGraph='',boardBase='',boardPrompt='',blank=false;
+function fromFormula(i){closePop();openBoard(formBank[i],'f'+i)}
+function openBoard(f,id){
+if(mode==1){stopTime();rapid()}
+let q=question;boardBase=f||q?.eq||'';boardPrompt=f?'':q?.ask||'';
+if(!f&&q?.options){boardPrompt+='    '+q.options.map((o,i)=>'ABCD'[i]+'. '+o).join('     ')}
+boardGraph=!f&&(q?.g||q?.pair)?document.querySelector('.graph .plot')?.outerHTML||'':'';
+boardId=id||[mode,L,N,mode===0&&checking?'check':'example',boardBase,boardPrompt].join('-');blank=false;selectBoard()}
+function selectBoard(){ro?.disconnect();let key=blank?'blank':boardId;sheet=sheets[key]??={eq:blank?'':boardBase,ask:blank?'':boardPrompt,ink:[],show:!blank&&!!boardGraph};down=null;
+$('board').innerHTML=`<div class="spread row"><div class="row">${btn(blank?'Problem':'Blank page','blank=!blank;selectBoard()','','board')+btn('Edit','editBoard()','','pen')+btn('Formulas','showTemplates()','','book')+(boardGraph&&!blank?btn('Original graph','sheet.show=!sheet.show;selectBoard()',sheet.show?'chosen':'','graph'):'')}</div><div class="row">${btn('Calculator','calculator()','','calc')+btn('Done','closeBoard()','solid','check')}</div></div>
+<div class="row" id="pens"></div><div id="editor" hidden></div><div class="paper ${gridOn?'squares':''} ${sheet.show?'withGraph':''}" id="paper"><div id="copy"><div class="instruction">${esc(sheet.ask)}</div><div class="written">${sheet.eq}</div></div>${sheet.show?boardGraph:''}<canvas id="ink"></canvas></div>`;
+pens();canvas=$('ink');ctx=canvas.getContext('2d');ro=new ResizeObserver(redraw);ro.observe(canvas);redraw();
+canvas.onpointerdown=e=>{if(down)return;canvas.setPointerCapture(e.pointerId);down={id:e.pointerId,erase:eraser,w:eraser?32:weight,col:pen,p:[loc(e)]};sheet.ink.push(down);paint(down)};
+canvas.onpointermove=e=>{if(down&&e.pointerId==down.id){down.p.push(loc(e));paint({...down,p:down.p.slice(-2)})}};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(down?.id==e.pointerId)down=null}}
+function loc(e){let r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+function paint(o){ctx.globalCompositeOperation=o.erase?'destination-out':'source-over';ctx.strokeStyle=o.col;ctx.lineWidth=o.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();o.p.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*canvas.clientWidth,y*canvas.clientHeight));if(o.p.length==1)ctx.lineTo(o.p[0][0]*canvas.clientWidth+.01,o.p[0][1]*canvas.clientHeight);ctx.stroke()}
+function redraw(){let d=window.devicePixelRatio||1;canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;ctx.scale(d,d);sheet.ink.forEach(paint)}
+function pens(){$('pens').innerHTML=['#183a67','#008557','#ce3543','#8247bc','#e5840d','#202624'].map((c,i)=>'<button aria-label="'+['Blue','Green','Red','Purple','Orange','Black'][i]+' pen" style="background:'+c+'" class="ink '+(!eraser&&pen==c?'sel':'')+'" onclick="pen=\''+c+'\';eraser=false;pens()"></button>').join('')+'<select aria-label="Pen size" onchange="weight=+this.value;eraser=false;pens()">'+[2,4,7,12].map((v,i)=>'<option value="'+v+'" '+(weight==v?'selected':'')+'>'+['Fine','Medium','Bold','Thick'][i]+'</option>').join('')+'</select>'+btn('Eraser','eraser=!eraser;pens()',eraser?'chosen':'')+btn('Undo','sheet.ink.pop();redraw()','','reset')+btn('Clear ink','sheet.ink=[];redraw()')+btn('Grid','gridOn=!gridOn;$(\'paper\').classList.toggle(\'squares\',gridOn);pens()',gridOn?'chosen':'')}
+function closeBoard(){ro?.disconnect();$('board').innerHTML='';down=null}
+function editBoard(){let e=$('editor');e.hidden=false;e.innerHTML='<div class="editline"><textarea rows="2" id="typed" aria-label="Edit problem">'+esc(plain(sheet.eq).replaceAll('&gt;','>').replaceAll('&lt;','<'))+'</textarea>'+btn('Apply','applyBoard()','solid')+btn('Original','sheet.eq=blank?\'\':boardBase;sheet.ask=blank?\'\':boardPrompt;selectBoard()')+btn('Cancel','selectBoard()')+'</div><small>Type x^(2t) for a power or log_2(x) for a base. Use a new line to add working.</small>';$('typed').focus()}
+function applyBoard(){sheet.eq=esc($('typed').value).replace(/\^\(([^()]+)\)/g,'<sup>$1</sup>').replace(/\^([−-]?[a-zA-Z0-9.]+)/g,'<sup>$1</sup>').replace(/_([a-zA-Z0-9.]+)/g,'<sub>$1</sub>');sheet.ask='';sheet.show=false;selectBoard()}
+function showTemplates(){let e=$('editor');e.hidden=false;e.innerHTML='<div class="row">'+['log<sub>b</sub>(M) = p','y = log<sub>b</sub>(x − h) + k','log(MN) = log M + log N','log(M/N) = log M − log N','log(M<sup>p</sup>) = p log M','A = Pe<sup>rt</sup>','A = P(1 + r/n)<sup>nt</sup>','f(x) = g(x)'].map(f=>btn(f,'sheet.eq=this.innerHTML;sheet.ask=\'\';sheet.show=false;selectBoard()')).join('')+btn('Close','selectBoard()')+'</div>'}
+</script>
+<style>
+#calc{position:fixed;z-index:40;right:14px;top:10px;width:min(385px,98vw);max-height:97dvh;overflow:auto;padding:10px;background:#e4ede3;border-radius:22px;box-shadow:0 14px 80px #022e2d55;border:1px solid #b4c8ba;font-size:15px}#calc button,#calc select{min-height:34px;padding:6px 10px;font-size:14px}#calc select{width:100%;padding-right:28px}#calc .row{gap:5px}.device{margin-top:8px;background:linear-gradient(105deg,#343e49,#20242d 80%);padding:10px 15px 16px;border-radius:20px 20px 36px 36px;box-shadow:inset 0 -4px 0 #101923, inset 2px 3px 3px #697480;color:#fff}.lcd{background:#e4eddb;border:6px solid #111a21;border-radius:8px;height:clamp(120px,21dvh,185px);color:#16281b;overflow:auto;font:bold 17px/1.28 monospace;word-break:break-all;padding:5px;margin:6px 2px}.lcd input{background:transparent;border:0;font:inherit;width:100%;border-bottom:1px dotted #8b9b8a;padding:1px}.lcd input:focus{outline:1px solid #4c765d}.lcd .plot{min-height:0;height:calc(100% - 24px);background:white}.lcd label{display:flex;align-items:center;white-space:nowrap;gap:5px}.lcd .out{text-align:right}.device .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(3px,.8dvh,9px) 9px;align-items:end}#calc .keys button{border:0;border-radius:6px 6px 10px 10px;color:#fff;background:#454f5d;min-height:clamp(26px,4.1dvh,40px);font-size:13px;padding:3px 0;box-shadow:0 3px 1px #111922,inset 0 1px #ffffff30;position:relative;margin-top:6px}#calc .keys button.numkey{background:#f0f0eb;color:#101823;font-size:18px}#calc .keys button.op{background:#758396;font-size:17px}#calc .keys button.second{background:#70c4e9;color:#10243b}#calc .keys button.alpha{background:#77bd8e;color:#062416}#calc .keys small{position:absolute;top:-13px;font-size:10px;color:#94d3fc;white-space:nowrap}#calc .keys button.hit{outline:3px solid #ffce60;color:#202309;background:#ffdc7a}.guide{padding:6px 3px}.guide b{color:#0b553e}.guide p{font-size:14px}.guide .row{margin-top:6px}.guide kbd{background:#ffdc7a;color:#162f27;padding:2px 6px;border-radius:4px;font-weight:bold}.lcd .tiny{font-size:13px}.lcd mark{background:#b1d594}.handle{cursor:move;touch-action:none;padding:2px 5px 7px}.handle b{font-size:16px}.device .spread{padding:0 6px}.device .spread span{font-size:12px;color:#b6cfdd}.lcd .focus{background:#cddfc8}
+#calc .keys{row-gap:clamp(3px,.7dvh,8px)}#calc .keys button{min-height:clamp(25px,3.6dvh,39px)}.lcd{height:clamp(108px,17dvh,165px)}#calc .keys button.numkey{font-size:16px}
+@media(max-height:830px){#calc .keys button{min-height:clamp(23px,3.4dvh,28px);font-size:12px;margin-top:7px}#calc .keys button.numkey{font-size:15px}#calc .keys button.op{font-size:14px}.device{padding:7px 14px 12px}.lcd{height:clamp(104px,15dvh,128px)}#calc .keys small{font-size:9px;top:-11px}.guide p{font-size:13px}.guide{padding:4px 0}.guide .row{margin-top:3px}}
+</style><script>
+let Ans=0;
+function value(src,x=0){
+let s=src.replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/').replaceAll('π','pi').replaceAll('²','^2').replaceAll('√','sqrt').replace(/\s/g,'').toLowerCase(),t=s.match(/\d+\.?\d*(?:e[+-]?\d+)?|\.\d+|log|ln|sqrt|sin|cos|tan|asin|acos|atan|abs|exp|ans|pi|./g)||[],j=0;if(t.length>250||!s)return NaN;
+let peek=()=>t[j],eat=k=>peek()==k?(j++,true):false;
+function atom(){if(eat('(')){let a=sum();if(!eat(')'))throw 0;return a}let u=t[j++];if(!isNaN(+u))return +u;if(u=='e')return Math.E;if(u=='pi')return Math.PI;if(u=='x')return x;if(u=='ans')return Ans;
+let f={log:Math.log10,ln:Math.log,sqrt:Math.sqrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,exp:Math.exp}[u];if(!f||peek()!='(')throw 0;let v=atom();if(deg&&['sin','cos','tan'].includes(u))v*=Math.PI/180;return f(v)*(deg&&u.startsWith('a')&&u!='abs'?180/Math.PI:1)}
+function pow(){if(eat('-'))return -pow();if(eat('+'))return pow();let a=atom();if(eat('^'))a=a**pow();return a}
+function prod(){let r=pow();while(j<t.length){if(eat('*'))r*=pow();else if(eat('/'))r/=pow();else if(/^[a-z(]/.test(peek()))r*=pow();else break}return r}
+function sum(){let r=prod();while(j<t.length){if(eat('+'))r+=prod();else if(eat('-'))r-=prod();else break}return r}
+try{let r=sum();return j==t.length&&Number.isFinite(r)?r:NaN}catch{return NaN}}
+let deg=false,cm='home',expr='',ys=['',''],wy=[-10,10,-10,10],field=0,sec=false,historyC=[],msg='',tx=0,phase=0,guide=-1,gi=0,guideKeys=[],guideText=[],cursor=0,just=false,mem=0;
+let demos=['Common log • 6ˣ = 250','Isolate • 4 · 2ˣ = 176','Change base • log₃(50)','Natural log • 7e²ᵗ = 21','Find k • (4, 35)','Intersect • ln and parabola','Intersect • ln and line','Intersect • inverse pair','Double • solve for t','Quarterly interest','Exponential • e²','Monthly interest • solve for t'];
+let lines=['log(250)/log(6)','log(44)/log(2)','log(50)/log(3)','ln(3)/2','ln(35/13)/4','','','','ln(2)/0.045','7200*(1+0.042/4)^(4*11)','e^(2)','ln(1.5)/(12*ln(1.005))'];
+let keyRows=['Y= WINDOW ZOOM TRACE GRAPH','2nd MODE DEL ▲ ▼','ALPHA X,T,θ,n STAT ◀ ▶','MATH APPS PRGM VARS CLEAR','x⁻¹ SIN COS TAN ^','x² , ( ) ÷','LOG 7 8 9 ×','LN 4 5 6 −','STO 1 2 3 +','ON 0 . (−) ENTER'];
+let alt={'Y=':'STAT PLOT',WINDOW:'TBLSET',ZOOM:'FORMAT',TRACE:'CALC',GRAPH:'TABLE',MODE:'QUIT',DEL:'INS',LOG:'10ˣ',LN:'eˣ','x²':'√','^':'π','(−)':'ANS',SIN:'sin⁻¹',COS:'cos⁻¹',TAN:'tan⁻¹',ENTER:'ENTRY'};
+const numC=v=>Number.isFinite(v)?String(+v.toPrecision(10)):'undefined';
+function calculator(d=-1){if(mode==1){stopTime();rapid()}if(d>=0)guideStart(d);else{guide=-1;sec=false;drawCalc()}}
+function guideStart(n){guide=n;gi=0;guideKeys=[];guideText=[];sec=false;expr='';historyC=[];msg='';field=phase=cursor=0;cm='home';just=false;
+function push(k,s){guideKeys.push(k);guideText.push(s)}
+function type(s,help){for(let k of s.match(/log\(|ln\(|e\^\(|./g)){if(k=='e^(')push('2nd','Select the blue function printed above LN.');push(({'log(':'LOG','ln(':'LN','e^(':'LN','/':'÷','*':'×','-':'−',X:'X,T,θ,n'})[k]||k,help)}}
+if(n>=5&&n<=7){let p=pairs[n-5];ys=['',''];wy=p[4].slice();push('Y=','Open the equation editor. The window is preset for this example.');type(p[0],'Enter Y₁ = '+p[0]);push('▼','Move down to Y₂.');type(p[1],'Enter Y₂ = '+p[1]);push('GRAPH','Inspect both curves for crossings.');for(let i of [0,1]){push('2nd','Open the blue CALC menu above TRACE.');push('TRACE','Open CALC.');push('5','Choose 5: intersect.');push('ENTER','Confirm the first curve.');push('ENTER','Confirm the second curve.');push(i?'▶':'◀','Move toward the '+(i?'right':'left')+' crossing. This guide positions the cursor nearby.');push('ENTER','Confirm your guess. Read the x-coordinate.')}}else if(n>=0){type(lines[n],lines[n]);push('ENTER','Evaluate. Round the result only at the end.')}drawCalc()}
+function drawCalc(){let el=$('calc');el.innerHTML=`<div class="spread handle" id="drag"><b>TI-84 Plus style</b><div class="row">${btn('Home',"cm='home';guide=-1;sec=false;drawCalc()")+B('x','closeCalc()','Close calculator')}</div></div><select aria-label="Calculator walkthrough" onchange="guideStart(+this.value)"><option value="-1">Free calculator</option>${demos.map((d,i)=>'<option value="'+i+'" '+(guide==i?'selected':'')+'>'+d+'</option>').join('')}</select>
+${guide<0?'':'<div class="guide"><p>'+(gi<guideKeys.length?'<b>'+(gi+1)+' / '+guideKeys.length+'</b> &nbsp; '+guideText[gi]:'<b>Complete.</b> '+(guide>=5&&guide<=7?'Both x-values are '+pairs[guide-5][5].map(x=>fmt(x,2)).join(' and ')+'.':'Result ≈ '+numC(Ans)))+'</p><div class="row">'+(gi<guideKeys.length?btn('Press <kbd>'+guideKeys[gi]+'</kbd>','press(guideKeys[gi])','solid'):'')+btn('Restart','guideStart(guide)')+btn('Free use','guide=-1;drawCalc()')+'</div></div>'}
+<div class="device"><div class="spread"><b>TI-84 Plus</b><span>${sec?'2nd  ':''}${deg?'DEG':'RAD'} · CLASSROOM</span></div><div class="lcd" id="lcd"></div><div class="keys">${keyRows.flatMap(row=>row.split(' ')).map(k=>btn((alt[k]?'<small>'+alt[k]+'</small>':'')+k,'press(\''+k+'\')',(/^[0-9.]$/.test(k)||k=='(−)'?'numkey':k=='2nd'?'second':k=='ALPHA'?'alpha':'÷×−+'.includes(k)?'op':'')+((guide>=0&&guideKeys[gi]==k)||(sec&&k=='2nd')?' hit':''))).join('')}</div></div><div class="tiny" style="font-size:13px;margin:8px 4px 2px">Classroom simulator · Drag the title to move. Type directly or use the keys. Trig, logs, tables and two-curve graphs.</div>`;
+let drag=$('drag'),dx,dy;drag.onpointerdown=e=>{if(e.target.closest('button'))return;dx=e.clientX-el.offsetLeft;dy=e.clientY-el.offsetTop;drag.setPointerCapture(e.pointerId)};drag.onpointermove=e=>{if(!drag.hasPointerCapture(e.pointerId))return;el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,e.clientX-dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,e.clientY-dy))+'px';el.style.right='auto'};screenC()}
+function closeCalc(){$('calc').innerHTML=''}
+function inp(v,i){return '<input aria-label="'+(cm=='home'?'Expression':cm=='y'?'Y'+(i+1):['Xmin','Xmax','Ymin','Ymax'][i])+'" class="'+(field==i?'focus':'')+'" id="ci'+i+'" value="'+esc(v)+'" onfocus="field='+i+'" oninput="assign(this.value);cursor=this.selectionStart;just=false" onclick="cursor=this.selectionStart" onkeyup="cursor=this.selectionStart" onkeydown="if(event.key===\'Enter\'){event.preventDefault();press(\'ENTER\')}">'}
+function screenC(){let h='',lcd=$('lcd');
+if(cm=='home')h=historyC.slice(-3).map(([v,r])=>'<div>'+esc(v)+'</div><div class="out">'+esc(r)+'</div>').join('')+inp(expr,0)
+else if(cm=='y')h='FUNCTION'+ys.map((v,i)=>'<label>Y'+(i+1)+'='+inp(v,i)+'</label>').join('')
+else if(cm=='win')h=wy.map((v,i)=>'<label>'+['Xmin','Xmax','Ymin','Ymax'][i]+'='+inp(v,i)+'</label>').join('')
+else if(cm=='calc')h='CALC<br>1: value<br>2: zero<br><mark>5: intersect</mark>'
+else if(cm=='table')h='<div class="tiny">X &nbsp; Y1 &nbsp; Y2<br>'+Array.from({length:9},(_,i)=>tx+i-4).map(x=>fmt(x)+' &nbsp; '+ys.map(y=>y?fmt(value(y,x),4):'—').join(' &nbsp; ')).join('<br>')+'</div>'
+else if(cm=='graph'){let y=value(ys[field],tx);h=plot(ys.map((s,i)=>[x=>value(s,x),i?'#773da2':'#08663b']),wy,Number.isFinite(y)?[[tx,y]]:[],[],true)+'<div class="tiny">'+(msg||['X='+fmt(tx,5)+' Y='+fmt(y,5),'First curve?','Second curve?','Guess? X='+fmt(tx,4),'Zero near X='+fmt(tx)][phase])+'</div>'}
+else if(cm=='math')h='MATH<br>1: abs(<br>2: √(<br>3: π<br>4: e^(';
+else if(cm=='zoom')h='ZOOM<br>2: Zoom In<br>3: Zoom Out<br>6: ZStandard';
+lcd.innerHTML=h+(msg&&cm!='graph'?'<div class="tiny">'+esc(msg)+'</div>':'');if(cm=='home')lcd.scrollTop=lcd.scrollHeight;
+let input=$('ci'+field);if(input){input.setSelectionRange(cursor,cursor);input.scrollLeft=input.scrollWidth}}
+function assign(s){if(cm=='home')expr=s;else if(cm=='win')wy[field]=s;else if(cm=='y')ys[field]=s}
+function current(){return String(cm=='home'?expr:cm=='win'?wy[field]:ys[field])}
+function calcRoot(zero){let [a,b]=wy,F=x=>value(ys[0],x)-(zero?0:value(ys[1],x)),roots=[],u=a,v=F(a);for(let i=1;i<=3000;i++){let w=a+i*(b-a)/3000,r=F(w);if(r===0)roots.push(w);else if(v===0)roots.push(u);else if(v*r<0){let l=u,h=w;for(let j=0;j<50;j++){let m=(l+h)/2;if(F(m)*v>0)l=m;else h=m}if(Math.abs(F(h))<1e-6)roots.push(h)}u=w;v=r}
+roots=roots.filter(x=>value(ys[0],x)>=wy[2]&&value(ys[0],x)<=wy[3]);if(!roots.length){msg='No crossing found. Check window.';return}tx=roots.sort((x,y)=>Math.abs(x-tx)-Math.abs(y-tx))[0];Ans=tx;msg='X='+fmt(tx,6)+' Y='+fmt(value(ys[0],tx),6);field=0;phase=0}
+function press(k){
+if(guide>=0&&guideKeys[gi]!==k)guide=-1;else if(guide>=0)gi++;
+let altOn=sec;sec=false;msg='';let token='';
+function finish(){drawCalc()}
+function swap(m){cm=m;field=phase=0;cursor=['home','y','win'].includes(cm)?current().length:0}
+if(k=='2nd')sec=!altOn;
+else if(k=='ON'||k=='MODE'&&altOn){swap('home')}
+else if(k=='MODE'){deg=!deg;msg=deg?'Degrees':'Radians'}
+else if(k=='Y=')swap('y')
+else if(k=='WINDOW')swap('win')
+else if(k=='ZOOM')swap('zoom')
+else if(k=='TRACE'&&altOn)swap('calc')
+else if(k=='GRAPH'||k=='TRACE'){wy=wy.map(Number);if(!wy.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e9)||wy[1]-wy[0]<1e-7||wy[3]-wy[2]<1e-7){swap('win');msg='Check min and max.'}else{swap(altOn?'table':'graph');tx=altOn?0:(wy[0]+wy[1])/2;if(!ys.some(Boolean))msg='Enter a function in Y='}}
+else if(k=='MATH')swap('math')
+else if(k=='CLEAR'&&!['home','y','win'].includes(cm))swap('home')
+else if(cm=='calc'){swap('graph');tx=(wy[0]+wy[1])/2;if(k=='5')phase=1;else if(k=='2')phase=4;else msg='Use ◀ ▶ to trace'}
+else if(cm=='zoom'){if(k=='6')wy=[-10,10,-10,10];else if(['2','3'].includes(k))wy=wy.map((v,i)=>{let m=(Number(wy[i-i%2])+Number(wy[i-i%2+1]))/2;return m+(v-m)*(k=='2'?.5:2)});swap('graph');tx=(wy[0]+wy[1])/2}
+else if(cm=='graph'||cm=='table'){
+if(k=='◀'||k=='▶'){let side=k=='◀'?-1:1;tx=guide>=5&&guide<=7&&phase==3?pairs[guide-5][5][side<0?0:1]+.01:tx+side*(wy[1]-wy[0])/60;tx=Math.max(wy[0],Math.min(tx,wy[1]))}
+if(k=='▼'||k=='▲'){if(cm=='table')tx+=k=='▼'?1:-1;else field=1-field}
+if(k=='ENTER'){if(phase==1){field=1;phase++}else if(phase==2){phase++;field=0}else if(phase>=3)calcRoot(phase==4)}}
+else if(['ALPHA','APPS','PRGM','STAT'].includes(k)){msg='Outside this classroom simulation.'}
+else if(k=='CLEAR'){if(!current()&&cm=='home')historyC=[];assign('');cursor=0;just=false}
+else if(k=='ENTER'&&!altOn&&cm=='home'){let v=expr||historyC.at(-1)?.[0]||'',result=value(v);if(Number.isFinite(result)){Ans=result;historyC.push([v,numC(Ans)]);expr='';cursor=0;just=true}else msg='Check syntax or domain.'}
+else if(k=='▲'||k=='▼'||k=='ENTER'&&!altOn&&cm!='math'){if(cm=='home'){expr=historyC.at(-1)?.[0]||'';just=false}else field=(field+(k=='▲'?-1:1)+(cm=='win'?4:2))%(cm=='win'?4:2);cursor=current().length}
+else if(k=='◀'||k=='▶')cursor=Math.max(0,Math.min(current().length,cursor+(k=='◀'?-1:1)))
+else if(k=='DEL'){let s=current();if(cursor>0){assign(s.slice(0,cursor-1)+s.slice(cursor));cursor--}}
+else if(k=='STO'){mem=Ans;msg='Stored Ans. VARS recalls it.'}
+else{
+if(cm=='math'){swap('home');token=({1:'abs(',2:'sqrt(',3:'π',4:'e^('})[k]||''}
+else token=(altOn?{LN:'e^(',LOG:'10^(','x²':'sqrt(','^':'π','(−)':'Ans',SIN:'asin(',COS:'acos(',TAN:'atan(',ENTER:historyC.at(-1)?.[0]}[k]:null)||({LOG:'log(',LN:'ln(',SIN:'sin(',COS:'cos(',TAN:'tan(','x²':'^2','x⁻¹':'^(-1)','X,T,θ,n':'X','(−)':'-','−':'-','×':'*','÷':'/',VARS:numC(mem)})[k]||k
+let s=current();if(cm=='home'&&just&&!s&&['+','−','×','÷','^','x²','x⁻¹'].includes(k))token='Ans'+token;just=false;cursor=Math.min(cursor,s.length);assign(s.slice(0,cursor)+token+s.slice(cursor));cursor+=token.length}
+finish()}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('calc').innerHTML)closeCalc();else if($('board').innerHTML)closeBoard();else closePop();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||$('board').innerHTML||$('overlay').innerHTML||$('calc').innerHTML)return;if(e.key=='ArrowRight')mode==0?next(1):mode==1&&!done?rp(ri+1):null;if(e.key=='ArrowLeft')mode==0?next(-1):mode==1?rp(ri-1):null})
+let checking=false, originalProgress=null;
+function switchCheck(){
+  const source=examples[L][N];
+  if(!source?.opts)return;
+  if(!checking){
+    originalProgress={shown,answer};
+    checking=true; shown=0;answer=false;
+  }else{
+    checking=false;
+    shown=originalProgress.shown;answer=originalProgress.answer;
+    originalProgress=null;
+  }
+  teach();
+  const panel=document.querySelector('.chalk');
+  if(panel && (panel.getBoundingClientRect().bottom<=0 || panel.getBoundingClientRect().top < -70))panel.scrollIntoView({block:'start'});
+}
+function checkQuestion(source){
+  const text=source.opts[source.correct];
+  return {
+    name:'Quick check',ask:source.test,eq:source.expr,
+    options:source.opts,
+    steps:source.checkSteps,
+    ans:'ABCD'[source.correct]+'. &nbsp; '+(source.checkAnswer||text)
+  }
+}
+function checkWork(l,n,steps,answerText){
+  const source=examples[l-1][n-1];
+  source.checkSteps=steps.map(s=>s.split('~'));
+  source.checkAnswer=answerText;
+}
+checkWork(1,1,[
+ '3<sup>p</sup> = 81~The log asks for the missing exponent.',
+ '3 · 3 · 3 · 3 = 81~Count the factors of 3.',
+ '3⁴ = 81~The exponent is 4.'
+])
+checkWork(1,2,[
+ 'log<sub>b</sub>(M) = p ⇔ b<sup>p</sup> = M~Keep the base and use the log’s value as the exponent.',
+ 'b = 4, p = 3, M = 64~Read the numbers from the given equation.',
+ '4 · 4 · 4 = 64~Check the exponential form.'
+])
+checkWork(1,3,[
+ '2<sup>p</sup> = 1/8~What power of 2 gives this fraction?',
+ '8 = 2³~Start with the denominator.',
+ '1/2³ = 2<sup>−3</sup>~Taking the reciprocal changes the sign of the exponent.'
+])
+checkWork(1,4,[
+ '3³ = 27 &nbsp; and &nbsp; 3⁴ = 81~Find consecutive powers of 3 around 50.',
+ '27 &lt; 50 &lt; 81~The logarithm increases because the base is greater than 1.',
+ '3 &lt; log<sub>3</sub>(50) &lt; 4~Read the exponents at the two ends.'
+])
+checkWork(1,5,[
+ '3 = log<sub>b</sub>(64)~Substitute x = 64 and y = 3.',
+ 'b³ = 64~Rewrite in exponential form.',
+ 'b = ∛64 = 4~Check that 4 · 4 · 4 equals 64.'
+])
+checkWork(3,1,[
+ 'ln(5 · x²)~Identify the two factors inside the logarithm.',
+ 'ln(5) + ln(x²)~Use the product law.',
+ 'ln(5) + 2 ln(x)~Only x is squared. Move its exponent to the front.'
+])
+checkWork(3,2,[
+ '2 ln(a) = ln(a²)~Move the coefficient to the exponent.',
+ 'ln(a²) + ln(b)~Both terms now have coefficient 1.',
+ 'ln(a²b)~Combine the sum by multiplying the positive arguments.'
+])
+checkWork(3,3,[
+ '27 = 3³~Build 27 from the number in the given logarithm.',
+ 'log<sub>2</sub>(3³) = 3 log<sub>2</sub>(3)~Use the power law.',
+ '3 log<sub>2</sub>(3) = 3k~Replace the entire logarithm with k.',
+ '2<sup>3k</sup> = (2<sup>k</sup>)³ = 3³ = 27~Check by raising 2 to your result.'
+])
+checkWork(3,4,[
+ 'ln(a³) + ln(e²)~Split the product.',
+ '3 ln(a) + 2~Move the exponent 3 forward and use ln(e²) = 2.',
+ '3k + 2~Substitute k for ln(a).'
+])
+checkWork(3,5,[
+ 'log(MN) = log(M) + log(N)~Look for two positive factors multiplied together.',
+ '5x = 5 · x~The other choices use addition, subtraction or division.',
+ 'log(5x) = log(5) + log(x)~Both factors are positive when x is positive.'
+])
+checkWork(4,1,[
+ 'log(7<sup>x</sup>) = log(50)~Apply the common logarithm to both sides.',
+ '<em>x</em> log(7) = log(50)~Move the exponent in front using the power law.'
+])
+checkWork(4,2,[
+ '5<sup>x</sup> = 60 / 3 = 20~Divide both sides by 3 before using logarithms.',
+ 'x log(5) = log(20)~Take a common log of each side and apply the power law.',
+ 'x = log(20) / log(5)~Read the number inside the numerator’s logarithm.'
+])
+checkWork(4,3,[
+ '2<sup>3x − 4</sup> = 64~Add 64 to both sides.',
+ '2<sup>3x − 4</sup> = 2⁶~Rewrite 64 with the same base.',
+ '3x − 4 = 6~Equal powers of 2 have equal exponents.',
+ '3x = 10 &nbsp; ⇒ &nbsp; x = 10/3~Add 4 and divide by 3.'
+])
+checkWork(4,4,[
+ '7<sup>p</sup> = 20~Call the desired logarithm p.',
+ 'p ln(7) = ln(20)~Take natural logs and use the power law.',
+ 'p = ln(20) / ln(7)~The argument goes on top and the base goes underneath.'
+])
+checkWork(5,1,[
+ 'ln = log<sub>e</sub>~The natural logarithm asks for the exponent on e.',
+ 'e<sup>−6</sup> = 1/e⁶ &gt; 0~The argument is positive, so the logarithm is defined.',
+ 'ln(e<sup>−6</sup>) = −6~The logarithm returns the exponent, including its sign.'
+])
+checkWork(5,2,[
+ 'ln(e<sup>4t</sup>) = ln(9)~Take the natural log of both sides.',
+ '4t = ln(9)~The logarithm undoes the exponential.',
+ 't = ln(9) / 4~Divide both sides by 4.'
+])
+checkWork(5,3,[
+ 'x = 0~Every point on the y-axis has x-coordinate zero.',
+ 'y = 8e⁰ − 3~Substitute 0 for x.',
+ 'y = 8(1) − 3 = 5~Use e⁰ = 1. Write the answer as a point.'
+])
+checkWork(5,4,[
+ 'x = 3e<sup>y</sup> − 5~Swap x and y to find the inverse.',
+ '(x + 5) / 3 = e<sup>y</sup>~Add 5 and divide by 3.',
+ 'y = ln((x + 5) / 3)~Take ln of the entire quotient. Its domain is x > −5.'
+])
+checkWork(6,1,[
+ '90 = 40e<sup>8k</sup>~Use x = 8 and y = 90.',
+ '90/40 = e<sup>8k</sup>~Divide both sides by 40.',
+ 'ln(90/40) = 8k~Use the natural logarithm to bring down the exponent.',
+ 'k = ln(90/40) / 8~Divide by 8. The value is approximately 0.1014.'
+])
+checkWork(6,5,[
+ '3P = Pe<sup>0.0425t</sup>~Tripling the original amount makes the target 3P.',
+ '3 = e<sup>0.0425t</sup>~Divide by the starting balance.',
+ 'ln(3) = 0.0425t~Take natural logs on both sides.',
+ 't = ln(3) / 0.0425 ≈ 25.8497~Round the unrounded result to the nearest tenth of a year.'
+])
+checkWork(6,6,[
+ 'A/P = (1 + r/n)<sup>nt</sup>~Divide by the principal.',
+ 'ln(A/P) = nt ln(1 + r/n)~Apply ln and move the whole exponent down.',
+ 't = ln(A/P) / [n ln(1 + r/n)]~Divide by both factors multiplying t. The interest rate must be nonzero.'
+])
+checkWork(6,7,[
+ 'P(t) = 10(e<sup>0.148</sup>)<sup>t</sup>~Use the rule for a power raised to a power.',
+ 'P(t + 1) / P(t) = e<sup>0.148</sup>~One extra month contributes one more factor.',
+ 'e<sup>0.148</sup> ≈ 1.160~That means about 16% growth each month.'
+],'e<sup>0.148</sup> ≈ 1.160')
+checkWork(6,8,[
+ '1 year gives 12 periods~Interest is added once a month.',
+ '2 years give 12 · 2 = 24 periods~Each year contributes another 12.',
+ 't years give 12 · t periods~The exponent counts how many times the factor is applied.'
+])
+topbar();render()
+</script></body></html>
